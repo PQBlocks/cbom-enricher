@@ -84,6 +84,48 @@ pqblocks-cbom attest cbom.json --profile cnsa20 -o ./attestation_output/
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    SBOM["CycloneDX 1.5 SBOM JSON"] --> ENRICH["CBOMEnricher.enrich_sbom"]
+    SRC["Source Directory"] --> SCAN["CBOMEnricher.scan_path"]
+    SCAN --> ENRICH
+    PROF["CBOMProfile (cnsa20 / ccf)"] --> ENRICH
+    ENRICH --> IMP["_extract_imports (purl & externalReferences)"]
+    IMP --> CLS["_classify_component / classify.classify_component"]
+    CLS --> PROPS["Idempotent appliedquantum.algorithm.* Injection"]
+    PROPS --> VAL["CBOMEnricher.validate (Tier 1 checks)"]
+    VAL --> ATT["CBOMEnricher.attest (cbom.json + manifest.json SHA-256)"]
+```
+
+```mermaid
+sequenceDiagram
+    participant CLI as "CLI (__main__.py) / Caller"
+    participant Enricher as "CBOMEnricher"
+    participant Classifier as "classify / _classify_component"
+    participant FS as "Output Directory"
+
+    CLI->>Enricher: CBOMEnricher(profile=CBOMProfile.CNSA20)
+    alt scan command
+        CLI->>Enricher: scan_path(path, output_format)
+        Enricher->>Enricher: _scan_for_pqc_components(path)
+    end
+    CLI->>Enricher: enrich_sbom(sbom)
+    Enricher->>Enricher: _extract_imports(comp_data)
+    Enricher->>Classifier: classify component family, key_size, std_reference
+    Classifier-->>Enricher: classification dict
+    Enricher-->>CLI: enriched CycloneDX 1.5 CBOM
+    CLI->>Enricher: validate(cbom, profile)
+    Enricher-->>CLI: validation report (valid, errors)
+    opt attest command
+        CLI->>Enricher: attest(cbom, profile, output_dir)
+        Enricher->>FS: write cbom.json and SHA-256 manifest.json
+    end
+```
+
+---
+
 ## Features
 
 - **Extreme Performance**: Enriches 10,000 components in ~13 ms (>768,000 components/second). Single-component classification in 0.80 µs.
