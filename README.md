@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![PyPI version](https://img.shields.io/pypi/v/pqblocks-cbom.svg)](https://pypi.org/project/pqblocks-cbom/)
-[![Docs](https://img.shields.io/badge/docs-pqblocks.github.io-059669.svg)](https://pqblocks.github.io/packages/cbom/)
+[![Docs](https://img.shields.io/badge/docs-docs.pqblocks.org-059669.svg)](https://docs.pqblocks.org/packages/cbom/)
 
 ---
 
@@ -34,7 +34,7 @@ Designed for high-speed CI/CD pipelines, `pqblocks-cbom` operates purely on CPU 
 pip install pqblocks-cbom
 ```
 
-Package & documentation: [PyPI (`pqblocks-cbom`)](https://pypi.org/project/pqblocks-cbom/) · [PQBlocks Docs](https://pqblocks.github.io/packages/cbom/)
+Package & documentation: [PyPI (`pqblocks-cbom`)](https://pypi.org/project/pqblocks-cbom/) · [PQBlocks Docs](https://docs.pqblocks.org/packages/cbom/)
 
 ### Dependencies
 
